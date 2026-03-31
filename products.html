@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sản phẩm | OP Shop</title>
+  <link rel="icon" type="image/png" href="../images/abouts/favion.png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg op-navbar" id="main-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="index.html"><span class="brand-dot"></span>OP SHOP</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav me-auto ms-3 gap-1">
+        <li class="nav-item"><a class="nav-link" href="index.html">Trang chủ</a></li>
+        <li class="nav-item"><a class="nav-link" href="products.html">Sản phẩm</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">Giới thiệu</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Liên hệ</a></li>
+      </ul>
+      <form class="d-flex navbar-search me-3" id="navbar-search-form">
+        <input class="form-control" type="search" placeholder="Tìm kiếm..." id="navbar-search-input">
+        <button class="btn" type="submit"><i class="bi bi-search"></i></button>
+      </form>
+      <a href="cart.html" class="btn btn-outline-light cart-icon-wrap position-relative">
+        <i class="bi bi-bag fs-5"></i>
+        <span class="cart-badge">0</span>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE BANNER -->
+<section class="page-banner">
+  <div class="container">
+    <h1>Sản <span>phẩm</span></h1>
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb mb-0">
+        <li class="breadcrumb-item"><a href="index.html">Trang chủ</a></li>
+        <li class="breadcrumb-item active">Sản phẩm</li>
+      </ol>
+    </nav>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="py-5">
+  <div class="container">
+    <!-- Filter Bar -->
+    <div class="filter-bar">
+      <div class="flex-grow-1">
+        <input type="text" id="tnt_search_input" class="form-control" placeholder="🔍  Tìm kiếm sản phẩm...">
+      </div>
+      <div style="min-width:180px">
+        <select id="tnt_cat_select" class="form-select">
+          <option value="">Tất cả danh mục</option>
+        </select>
+      </div>
+      <div style="min-width:180px">
+        <select id="tnt_sort_select" class="form-select">
+          <option value="">Sắp xếp</option>
+          <option value="price_asc">Giá tăng dần</option>
+          <option value="price_desc">Giá giảm dần</option>
+          <option value="name_az">Tên A → Z</option>
+          <option value="name_za">Tên Z → A</option>
+        </select>
+      </div>
+      <div class="op-text-muted small align-self-center ms-auto" id="product-count"></div>
+    </div>
+
+    <!-- Grid -->
+    <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3" id="tnt_products_list">
+      <!-- Render bởi JS -->
+    </div>
+  </div>
+</section>
+
+<!-- Phân trang -->
+<nav aria-label="Page navigation example">
+  <ul class="pagination justify-content-center">
+    <li class="page-item"><a class="page-link" href="#">Previous</a></li>
+    <li class="page-item"><a class="page-link" href="#">1</a></li>
+    <li class="page-item"><a class="page-link" href="#">2</a></li>
+    <li class="page-item"><a class="page-link" href="#">3</a></li>
+    <li class="page-item"><a class="page-link" href="#">Next</a></li>
+  </ul>
+</nav>
+<!-- FOOTER -->
+<footer class="op-footer">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4"><div class="op-footer__brand">🏴‍☠️ OP SHOP</div><p style="font-size:.9rem">Thời trang One Piece – Phong cách tự do, chất lượng vượt trội.</p><div class="op-footer__social"><a href="#"><i class="bi bi-facebook"></i></a><a href="#"><i class="bi bi-instagram"></i></a><a href="#"><i class="bi bi-tiktok"></i></a></div></div>
+      <div class="col-lg-2 col-6"><div class="op-footer__title">Danh mục</div><a href="products.html?cat=Áo thun">Áo thun</a><a href="products.html?cat=Áo khoác">Áo khoác</a><a href="products.html?cat=Quần short">Quần short</a><a href="products.html?cat=Quần dài">Quần dài</a></div>
+      <div class="col-lg-2 col-6"><div class="op-footer__title">Liên kết</div><a href="index.html">Trang chủ</a><a href="about.html">Giới thiệu</a><a href="contact.html">Liên hệ</a><a href="cart.html">Giỏ hàng</a></div>
+      <div class="col-lg-4"><div class="op-footer__title">Liên hệ</div><p style="font-size:.9rem"><i class="bi bi-geo-alt text-warning me-2"></i>123 Đường Biển Xanh, Q.1, TP.HCM</p><p style="font-size:.9rem"><i class="bi bi-telephone text-warning me-2"></i>0909 123 456</p><p style="font-size:.9rem"><i class="bi bi-envelope text-warning me-2"></i>hello@opshop.vn</p></div>
+    </div>
+  </div>
+  <div class="op-footer__bottom"><div class="container">© 2025 OP Shop. All rights reserved.</div></div>
+</footer>
+
+<!-- Variant Modal -->
+<div class="modal fade" id="variantModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="variantModalTitle">Chọn biến thể</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="d-flex gap-3 mb-3 align-items-center">
+          <img id="variantModalImg" src="" alt="" style="width:80px;height:80px;object-fit:cover;border-radius:8px;">
+          <div class="fw-bold fs-5 op-gold-text" id="variantModalPrice"></div>
+        </div>
+        <div class="mb-3"><div class="detail-variant-label">Màu sắc</div><div class="d-flex flex-wrap gap-2" id="variantColorWrap"></div></div>
+        <div class="mb-3"><div class="detail-variant-label">Size</div><div class="d-flex flex-wrap gap-2" id="variantSizeWrap"></div></div>
+        <div class="mb-3">
+          <div class="detail-variant-label">Số lượng</div>
+          <div class="qty-control">
+            <button class="qty-btn" onclick="document.getElementById('variantQty').value=Math.max(1,+document.getElementById('variantQty').value-1)">−</button>
+            <input type="number" id="variantQty" value="1" min="1" class="qty-input">
+            <button class="qty-btn" onclick="document.getElementById('variantQty').value=+document.getElementById('variantQty').value+1">+</button>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn op-btn-outline" data-bs-dismiss="modal">Hủy</button>
+        <button class="btn op-btn-primary px-4" id="variantConfirmBtn"><i class="bi bi-bag-plus me-1"></i>Thêm vào giỏ</button>
+      </div>
+    </div>
+  </div>
+</div>
+<button id="scroll-top-btn" title="Lên đầu trang"><i class="bi bi-arrow-up"></i></button>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/products.js"></script>
+<script src="../assets/script.js"></script>
+<script>
+  // Đọc URL param để lọc danh mục
+  document.addEventListener('DOMContentLoaded', () => {
+    const urlCat = new URLSearchParams(location.search).get('cat');
+    if (urlCat) {
+      const sel = document.getElementById('tnt_cat_select');
+      // Đợi renderProductsList điền options rồi set value
+      setTimeout(() => { if (sel) { sel.value = urlCat; renderProductsList('tnt_products_list'); } }, 50);
+    }
+  });
+</script>
+</body>
+</html>

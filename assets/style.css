@@ -1,0 +1,1044 @@
+/* ============================================================
+   STYLE.CSS - One Piece Shop | Bootstrap 5
+   Tone màu: Xanh dương đậm + Vàng Gold + Trắng
+   ============================================================ */
+
+/* Import 2 font từ Google Fonts:
+   - Bebas Neue: font display dùng cho tiêu đề lớn (navbar brand, hero title...)
+   - Nunito: font body dùng cho nội dung, chữ thường */
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;500;600;700;800&display=swap');
+
+
+/* ===================== CSS VARIABLES ===================== */
+/* Khai báo biến CSS toàn cục – dùng var(--tên-biến) ở bất kỳ đâu trong file */
+:root {
+  --op-navy:      #0a1628; /* Xanh navy đậm – màu chủ đạo nền navbar, footer */
+  --op-blue:      #1a3a6b; /* Xanh dương đậm – gradient hero, about section */
+  --op-blue-mid:  #1e4d8c; /* Xanh dương vừa – nút primary, giá sản phẩm */
+  --op-blue-light:#2d6bbf; /* Xanh dương nhạt – hover gradient, filter focus */
+  --op-gold:      #e8b84b; /* Vàng gold chính – accent màu đặc trưng One Piece */
+  --op-gold-dark: #c99a2e; /* Vàng gold tối – gradient nút gold, hover */
+  --op-red:       #c0392b; /* Đỏ – badge giỏ hàng, nút xóa, icon yêu thích active */
+  --op-white:     #f5f5f0; /* Trắng ngà – màu nền sáng nhẹ */
+  --op-bg:        #f0f3f8; /* Xanh xám nhạt – nền tổng thể toàn trang */
+  --op-text:      #1a1a2e; /* Xanh đen – màu chữ chính */
+  --op-muted:     #6b7a99; /* Xanh xám vừa – chữ phụ, placeholder, mô tả */
+  --op-border:    #d8e1ef; /* Xanh nhạt – viền card, input, divider */
+  --op-shadow:    0 4px 24px rgba(10,22,40,.12); /* Shadow chuẩn dùng cho card nổi */
+  --op-radius:    12px;    /* Bo góc lớn – card, modal, section box */
+  --op-radius-sm: 8px;     /* Bo góc nhỏ – nút, input, badge */
+
+  --font-display: 'Bebas Neue', sans-serif; /* Font tiêu đề – chữ hoa, cứng cáp */
+  --font-body:    'Nunito', sans-serif;     /* Font nội dung – mềm mại, dễ đọc */
+}
+
+
+/* ===================== BASE ===================== */
+/* Áp dụng box-sizing: border-box cho tất cả phần tử
+   → padding/border KHÔNG làm tăng kích thước phần tử, dễ tính toán layout */
+*, *::before, *::after { box-sizing: border-box; }
+
+/* Cuộn trang mượt (smooth scroll) khi click anchor link */
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);  /* Dùng font Nunito cho toàn trang */
+  background: var(--op-bg);       /* Nền xanh xám nhạt */
+  color: var(--op-text);          /* Màu chữ mặc định xanh đen */
+  overflow-x: hidden;             /* Ẩn thanh cuộn ngang – tránh layout bị tràn */
+}
+
+/* Ảnh responsive – không vượt quá container cha, chiều cao tự co */
+img { max-width: 100%; height: auto; }
+
+/* Xóa gạch chân mặc định của thẻ <a>, kế thừa màu chữ từ cha */
+a { text-decoration: none; color: inherit; }
+
+/* Utility class – tô màu chữ vàng gold (dùng !important để override Bootstrap) */
+.op-gold-text   { color: var(--op-gold) !important; }
+/* Utility class – tô màu chữ muted xám xanh */
+.op-text-muted  { color: var(--op-muted) !important; }
+/* Utility class – tô nền navy đậm */
+.op-navy-bg     { background: var(--op-navy) !important; }
+
+
+/* ===================== SCROLL TO TOP ===================== */
+#scroll-top-btn {
+  position: fixed;              /* Cố định góc phải màn hình, không cuộn theo trang */
+  bottom: 28px; right: 28px;   /* Cách đáy 28px, cách phải 28px */
+  width: 46px; height: 46px;   /* Kích thước nút tròn */
+  background: var(--op-gold);  /* Nền vàng gold */
+  color: var(--op-navy);       /* Màu icon mũi tên navy */
+  border: none; border-radius: 50%; /* Hình tròn hoàn toàn */
+  font-size: 1.2rem;
+  display: flex; align-items: center; justify-content: center; /* Căn giữa icon */
+  cursor: pointer;
+  opacity: 0;                        /* Mặc định ẩn hoàn toàn */
+  transform: translateY(20px);       /* Dịch xuống 20px (hiệu ứng trượt lên khi show) */
+  transition: .3s;                   /* Hiệu ứng fade + trượt 0.3 giây */
+  z-index: 999;                      /* Nằm trên mọi phần tử khác */
+  box-shadow: 0 4px 16px rgba(232,184,75,.4); /* Đổ bóng vàng nhẹ */
+}
+/* Khi JS thêm class .show → hiện nút bằng cách đổi opacity và reset vị trí */
+#scroll-top-btn.show { opacity: 1; transform: translateY(0); }
+
+
+/* ===================== TOAST (thông báo nhanh) ===================== */
+.op-toast {
+  position: fixed;                          /* Cố định, không cuộn theo trang */
+  bottom: 30px; left: 50%;                  /* Căn giữa theo chiều ngang */
+  transform: translateX(-50%) translateY(30px); /* Dịch sang trái 50% để căn giữa thật sự, dịch xuống cho animation */
+  background: var(--op-navy);
+  color: #fff;
+  padding: .75rem 1.5rem;
+  border-radius: 50px;      /* Hình viên thuốc (pill shape) */
+  font-size: .9rem;
+  font-weight: 600;
+  display: flex; align-items: center; gap: .6rem;
+  z-index: 9999;            /* Nằm trên tất cả kể cả modal */
+  opacity: 0;               /* Ẩn mặc định */
+  transition: .35s;         /* Hiệu ứng trượt lên + fade in */
+  box-shadow: var(--op-shadow);
+  border-left: 4px solid var(--op-gold); /* Viền trái vàng làm accent */
+  pointer-events: none;     /* Không nhận click – chỉ hiển thị thông báo */
+  white-space: nowrap;      /* Không xuống dòng */
+}
+/* Khi JS thêm class .show → trượt lên và hiện ra */
+.op-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+/* Icon checkmark/dấu chấm than trong toast */
+.op-toast span { font-size: 1.1rem; }
+/* Biến thể toast info – đổi viền trái sang màu muted thay vì gold */
+.op-toast-info { border-color: var(--op-muted); }
+
+
+/* ===================== BUTTONS ===================== */
+/* Nút xanh chính – dùng cho "Thêm vào giỏ", "Tiến hành thanh toán"... */
+.op-btn-primary {
+  background: linear-gradient(135deg, var(--op-blue-mid), var(--op-blue-light)); /* Gradient xanh trái sang phải */
+  color: #fff !important;
+  border: none;
+  border-radius: var(--op-radius-sm);
+  font-weight: 700;
+  font-size: .9rem;
+  transition: .25s;          /* Hiệu ứng hover nhanh */
+  letter-spacing: .3px;      /* Giãn chữ nhẹ */
+}
+.op-btn-primary:hover {
+  background: linear-gradient(135deg, var(--op-blue-light), var(--op-blue-mid)); /* Đảo gradient khi hover */
+  transform: translateY(-1px);                  /* Nhấc lên 1px tạo cảm giác nổi */
+  box-shadow: 0 6px 20px rgba(30,77,140,.35);  /* Đổ bóng xanh khi hover */
+  color: #fff !important;
+}
+
+/* Nút vàng gold – dùng cho CTA quan trọng "Mua sắm ngay", "Đặt hàng ngay" */
+.op-btn-gold {
+  background: linear-gradient(135deg, var(--op-gold), var(--op-gold-dark)); /* Gradient vàng */
+  color: var(--op-navy) !important; /* Chữ navy để tương phản với nền vàng */
+  border: none;
+  border-radius: var(--op-radius-sm);
+  font-weight: 800;     /* Đậm hơn nút primary – nhấn mạnh CTA */
+  font-size: .95rem;
+  transition: .25s;
+  letter-spacing: .3px;
+}
+.op-btn-gold:hover {
+  transform: translateY(-2px);                   /* Nhấc lên 2px – mạnh hơn nút primary */
+  box-shadow: 0 8px 24px rgba(232,184,75,.45);  /* Đổ bóng vàng khi hover */
+}
+
+/* Nút viền – dùng cho action phụ "Tiếp tục mua sắm", "Về chúng tôi" */
+.op-btn-outline {
+  background: transparent;              /* Nền trong suốt */
+  color: var(--op-blue-mid) !important;
+  border: 2px solid var(--op-blue-mid); /* Chỉ có viền xanh */
+  border-radius: var(--op-radius-sm);
+  font-weight: 700;
+  font-size: .9rem;
+  transition: .25s;
+}
+.op-btn-outline:hover {
+  background: var(--op-blue-mid); /* Lấp đầy nền khi hover */
+  color: #fff !important;
+  transform: translateY(-1px);
+}
+
+
+/* ===================== NAVBAR ===================== */
+.op-navbar {
+  background: var(--op-navy) !important; /* Override Bootstrap navbar màu navy */
+  padding: .8rem 0;
+  transition: .3s;         /* Hiệu ứng khi scroll (thu nhỏ padding) */
+  position: sticky;        /* Dính đầu trang khi cuộn */
+  top: 0;
+  z-index: 1030;           /* Bootstrap dùng 1030 cho navbar */
+  border-bottom: 3px solid var(--op-gold); /* Đường viền vàng phía dưới navbar */
+}
+/* Khi JS thêm class .scrolled (sau khi cuộn 50px) → thu nhỏ navbar */
+.op-navbar.scrolled {
+  padding: .5rem 0;                         /* Thu nhỏ padding */
+  box-shadow: 0 4px 20px rgba(0,0,0,.35);  /* Thêm bóng đổ để tạo chiều sâu */
+}
+
+/* Logo thương hiệu trong navbar */
+.op-navbar .navbar-brand {
+  font-family: var(--font-display); /* Font Bebas Neue to, cứng cáp */
+  font-size: 1.8rem;
+  letter-spacing: 2px;
+  color: var(--op-gold) !important; /* Màu vàng gold */
+  display: flex; align-items: center; gap: .5rem;
+}
+/* Chấm đỏ nhỏ bên cạnh logo (biểu tượng One Piece) */
+.op-navbar .navbar-brand .brand-dot {
+  width: 10px; height: 10px;
+  background: var(--op-red);
+  border-radius: 50%; /* Hình tròn */
+  display: inline-block;
+}
+
+/* Các link điều hướng trong navbar */
+.op-navbar .nav-link {
+  color: rgba(255,255,255,.8) !important; /* Trắng 80% opacity mặc định */
+  font-weight: 600;
+  font-size: .9rem;
+  padding: .4rem .9rem !important;
+  border-radius: 6px;
+  transition: .2s;
+  letter-spacing: .4px;
+}
+/* Trạng thái hover và active (trang đang xem) */
+.op-navbar .nav-link:hover,
+.op-navbar .nav-link.active {
+  color: var(--op-gold) !important;        /* Chữ đổi sang vàng */
+  background: rgba(232,184,75,.1);         /* Nền vàng mờ nhẹ */
+}
+
+/* Nút hamburger menu (mobile) – đổi màu viền */
+.op-navbar .navbar-toggler {
+  border-color: rgba(232,184,75,.5); /* Viền vàng 50% opacity */
+}
+/* Icon 3 gạch hamburger – đổi màu sang vàng bằng SVG inline */
+.op-navbar .navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28232,184,75,1%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+/* Thanh tìm kiếm trong navbar */
+.navbar-search { max-width: 260px; } /* Giới hạn chiều rộng tối đa */
+.navbar-search .form-control {
+  background: rgba(255,255,255,.1);          /* Nền trắng mờ nhẹ trên navbar tối */
+  border: 1.5px solid rgba(255,255,255,.2); /* Viền trắng mờ */
+  color: #fff;                               /* Chữ trắng */
+  border-radius: var(--op-radius-sm) 0 0 var(--op-radius-sm); /* Bo góc chỉ bên trái */
+  font-size: .85rem;
+}
+.navbar-search .form-control::placeholder { color: rgba(255,255,255,.5); } /* Placeholder mờ 50% */
+.navbar-search .form-control:focus {
+  background: rgba(255,255,255,.15); /* Sáng hơn khi focus */
+  border-color: var(--op-gold);      /* Viền đổi sang vàng khi focus */
+  box-shadow: none; color: #fff;
+}
+/* Nút submit tìm kiếm (icon kính lúp) */
+.navbar-search .btn {
+  background: var(--op-gold);
+  border-color: var(--op-gold);
+  color: var(--op-navy);
+  border-radius: 0 var(--op-radius-sm) var(--op-radius-sm) 0; /* Bo góc chỉ bên phải */
+}
+
+/* Wrapper icon giỏ hàng – cần position relative để đặt badge số lượng */
+.cart-icon-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+/* Badge số lượng giỏ hàng (hình tròn đỏ góc trên phải) */
+.cart-badge {
+  position: absolute;
+  top: -8px; right: -8px; /* Nhô ra ngoài góc icon */
+  width: 20px; height: 20px;
+  background: var(--op-red);
+  color: #fff;
+  border-radius: 50%;
+  font-size: .7rem;
+  font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+  display: none; /* Ẩn mặc định – JS sẽ show khi có sản phẩm trong giỏ */
+}
+
+
+/* ===================== HERO ===================== */
+/* Section banner chính trang chủ */
+.op-hero {
+  background: linear-gradient(135deg, var(--op-navy) 0%, var(--op-blue) 60%, var(--op-blue-light) 100%); /* Gradient 3 tông xanh */
+  min-height: 520px;    /* Chiều cao tối thiểu */
+  position: relative;   /* Cần để pseudo-element ::before định vị tuyệt đối */
+  overflow: hidden;     /* Ẩn phần pattern SVG tràn ra ngoài */
+  display: flex; align-items: center; /* Căn giữa nội dung theo chiều dọc */
+}
+/* Lớp pattern dấu + trang trí phía sau hero (chỉ trang trí, không nhận click) */
+.op-hero::before {
+  content: '';
+  position: absolute; inset: 0; /* Phủ toàn bộ hero */
+  pointer-events: none;          /* QUAN TRỌNG: không chặn click vào nút bên dưới */
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); /* Pattern dấu + màu trắng mờ 3% */
+}
+
+/* Tag nhỏ "NEW COLLECTION 2025" phía trên tiêu đề hero */
+.op-hero__tag {
+  background: var(--op-gold);
+  color: var(--op-navy);
+  font-weight: 800;
+  font-size: .75rem;
+  letter-spacing: 2px;
+  text-transform: uppercase; /* Viết hoa toàn bộ */
+  padding: .3rem 1rem;
+  border-radius: 50px;       /* Hình viên thuốc */
+  display: inline-block;
+  margin-bottom: 1rem;
+}
+
+/* Tiêu đề lớn hero "PHONG CÁCH ONE PIECE THẬT SỰ" */
+.op-hero__title {
+  font-family: var(--font-display); /* Bebas Neue */
+  font-size: clamp(2.5rem, 6vw, 4.5rem); /* Responsive: tối thiểu 2.5rem, tối đa 4.5rem */
+  letter-spacing: 3px;
+  color: #fff;
+  line-height: 1.05; /* Khoảng cách dòng sát để tiêu đề lớn trông gọn */
+  margin-bottom: 1rem;
+}
+/* Phần text được highlight vàng trong tiêu đề (vd: "ONE PIECE") */
+.op-hero__title span { color: var(--op-gold); }
+
+/* Đoạn mô tả nhỏ bên dưới tiêu đề hero */
+.op-hero__sub {
+  color: rgba(255,255,255,.75); /* Trắng 75% – dịu hơn chữ trắng thuần */
+  font-size: 1.1rem;
+  max-width: 480px;   /* Giới hạn chiều rộng để dễ đọc */
+  margin-bottom: 2rem;
+}
+
+/* Wrapper ảnh bên phải hero – cần position relative cho hiệu ứng glow ::before */
+.op-hero__img-wrap {
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+}
+/* Hiệu ứng ánh sáng vàng phát sáng sau ảnh hero (chỉ trang trí, không nhận click) */
+.op-hero__img-wrap::before {
+  content: '';
+  position: absolute;
+  width: 350px; height: 350px;
+  background: radial-gradient(circle, rgba(232,184,75,.25), transparent 70%); /* Gradient tròn vàng mờ */
+  border-radius: 50%;
+  pointer-events: none; /* Không chặn click vào ảnh */
+  animation: pulse-glow 3s ease-in-out infinite; /* Animation phát sáng nhịp nhàng */
+}
+/* Animation lớn/nhỏ nhịp nhàng cho hiệu ứng glow */
+@keyframes pulse-glow {
+  0%, 100% { transform: scale(1); opacity: .8; }
+  50%       { transform: scale(1.1); opacity: 1; }
+}
+
+/* Ảnh sản phẩm trong hero */
+.op-hero__img {
+  max-height: 420px;
+  object-fit: contain;
+  position: relative;
+  z-index: 1;                                    /* Nằm trên lớp glow ::before */
+  filter: drop-shadow(0 20px 40px rgba(0,0,0,.4)); /* Đổ bóng mềm phía dưới ảnh */
+  animation: float 4s ease-in-out infinite;      /* Animation lơ lửng lên xuống */
+}
+/* Animation ảnh lơ lửng */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-12px); } /* Nhấc lên 12px */
+}
+
+/* ===================== STATS STRIP ===================== */
+/* Thanh thống kê "500+ Sản phẩm | 12K+ Khách hàng..." bên dưới hero */
+.op-stats-strip {
+  background: var(--op-blue);
+  padding: 1.2rem 0;
+  border-top: 1px solid rgba(255,255,255,.08);    /* Đường kẻ trên mờ nhẹ */
+  border-bottom: 1px solid rgba(255,255,255,.08); /* Đường kẻ dưới mờ nhẹ */
+}
+.op-stat-item {
+  text-align: center;
+  color: #fff;
+}
+/* Số lớn trong stat item (vd: "500+", "4.9★") */
+.op-stat-item .stat-num {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  color: var(--op-gold); /* Số màu vàng nổi bật */
+  letter-spacing: 1px;
+}
+/* Nhãn nhỏ bên dưới số (vd: "SẢN PHẨM", "KHÁCH HÀNG") */
+.op-stat-item .stat-lbl { font-size: .8rem; opacity: .7; letter-spacing: .5px; }
+
+
+/* ===================== SECTION TITLES ===================== */
+/* Tiêu đề các section trong trang */
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 2.6rem); /* Responsive font size */
+  color: var(--op-navy);
+  letter-spacing: 2px;
+  position: relative;  /* Cần để pseudo-element ::after định vị */
+  margin-bottom: .5rem;
+}
+/* Đường gạch vàng ngắn bên dưới tiêu đề section */
+.section-title::after {
+  content: '';
+  display: block;
+  width: 60px; height: 4px; /* Đường gạch ngắn 60px */
+  background: var(--op-gold);
+  border-radius: 2px;
+  margin-top: .4rem;
+  margin-left: auto; 
+  margin-right: auto
+}
+/* Đoạn mô tả nhỏ bên dưới section title */
+.section-subtitle {
+  color: var(--op-muted);
+  font-size: 1rem;
+  margin-bottom: 2rem;
+}
+
+
+/* ===================== PRODUCT CARD ===================== */
+/* Card sản phẩm hiển thị trong grid */
+.product-card {
+  background: #fff;
+  border-radius: var(--op-radius);
+  overflow: hidden;                      /* Ảnh không tràn ra ngoài bo góc */
+  transition: .3s;                       /* Hiệu ứng hover mượt */
+  border: 1.5px solid var(--op-border);
+  display: flex; flex-direction: column; /* Nội dung xếp dọc, body chiếm hết phần còn lại */
+}
+/* Hiệu ứng hover card – nhấc lên, đổ bóng, viền vàng */
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 40px rgba(10,22,40,.14);
+  border-color: var(--op-gold); /* Viền đổi sang vàng khi hover */
+}
+
+/* Wrapper ảnh card – cần position relative cho badge và nút wishlist */
+.product-card__img-wrap {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1 / 1.1; /* Tỉ lệ ảnh cố định (cao hơn rộng một chút) */
+  background: #f8f8f6;    /* Nền xám nhạt khi ảnh chưa load */
+}
+
+/* Ảnh chính của card */
+.product-card__img {
+  width: 100%; height: 100%;
+  object-fit: cover;      /* Cắt ảnh để vừa khung, không méo */
+  transition: .45s;       /* Hiệu ứng chuyển ảnh mượt */
+  position: absolute; top: 0; left: 0; /* Chồng lên nhau */
+}
+/* Ảnh thứ 2 (hover image) – ẩn mặc định */
+.product-card__img--hover {
+  opacity: 0;  /* Ẩn */
+  z-index: 2;  /* Nằm trên ảnh chính */
+}
+/* Khi hover card: hiện ảnh thứ 2 */
+.product-card:hover .product-card__img--hover { opacity: 1; }
+/* Khi hover card: phóng to nhẹ ảnh chính */
+.product-card:hover .product-card__img:not(.product-card__img--hover) { transform: scale(1.06); }
+
+/* Nút tim yêu thích (góc trên phải card) */
+.product-card__wish {
+  position: absolute; top: 10px; right: 10px;
+  width: 34px; height: 34px;
+  background: rgba(255,255,255,.9); /* Nền trắng bán trong suốt */
+  border: none; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  z-index: 3; /* Nằm trên ảnh */
+  transition: .2s;
+  color: var(--op-muted);
+  box-shadow: 0 2px 8px rgba(0,0,0,.1);
+}
+/* Trạng thái hover và active (đã yêu thích) – chuyển sang đỏ */
+.product-card__wish:hover,
+.product-card__wish.active { color: var(--op-red); background: #fff; transform: scale(1.1); }
+/* Animation nhảy nhẹ khi click yêu thích */
+.product-card__wish.active i { animation: pop .25s; }
+@keyframes pop { 0%,100%{transform:scale(1)} 50%{transform:scale(1.3)} }
+
+/* Badge "Nổi bật" (góc trên trái card) */
+.product-card__badge {
+  position: absolute; top: 10px; left: 10px;
+  background: var(--op-gold);
+  color: var(--op-navy);
+  font-size: .7rem; font-weight: 800;
+  padding: .2rem .6rem;
+  border-radius: 4px;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  z-index: 3;
+}
+
+/* Phần body card (bên dưới ảnh) */
+.product-card__body {
+  padding: 1rem;
+  display: flex; flex-direction: column;
+  flex: 1; /* Chiếm hết không gian còn lại → các card cùng hàng có chiều cao đều nhau */
+}
+/* Tên danh mục nhỏ (vd: "ÁO THUN") */
+.product-card__cat {
+  font-size: .72rem; font-weight: 700;
+  color: var(--op-blue-light);
+  text-transform: uppercase; letter-spacing: 1px;
+  margin-bottom: .3rem;
+}
+/* Tên sản phẩm – giới hạn 2 dòng, cắt bằng dấu ... */
+.product-card__name {
+  font-weight: 700;
+  font-size: .95rem;
+  color: var(--op-text);
+  line-height: 1.35;
+  transition: .2s;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;         /* Giới hạn tối đa 2 dòng */
+  -webkit-box-orient: vertical;
+  overflow: hidden;              /* Ẩn text tràn, hiện dấu ... */
+}
+.product-card__name:hover { color: var(--op-blue-light); } /* Hover đổi màu xanh nhạt */
+/* Giá sản phẩm */
+.product-card__price {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--op-blue-mid);
+  margin: .4rem 0;
+}
+/* Hàng chấm màu (preview các màu variant) */
+.product-card__colors { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: .3rem; }
+/* Mỗi chấm màu tròn */
+.color-dot {
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  border: 2px solid rgba(0,0,0,.08); /* Viền mờ để thấy màu sáng (trắng) */
+  display: inline-block;
+}
+
+
+/* ===================== CATEGORY CHIPS ===================== */
+/* Nút lọc danh mục dạng pill (trang chủ và products) */
+.cat-chip {
+  display: inline-flex; align-items: center;
+  gap: .5rem;
+  background: #fff;
+  border: 2px solid var(--op-border);
+  border-radius: 50px; /* Hình viên thuốc */
+  padding: .5rem 1.2rem;
+  font-weight: 700;
+  font-size: .85rem;
+  cursor: pointer;
+  transition: .2s;
+  color: var(--op-text);
+}
+/* Trạng thái hover và active – fill màu xanh */
+.cat-chip:hover, .cat-chip.active {
+  border-color: var(--op-blue-mid);
+  background: var(--op-blue-mid);
+  color: #fff;
+}
+.cat-chip i { font-size: 1.1rem; } /* Icon trong chip */
+
+
+/* ===================== FILTER BAR ===================== */
+/* Thanh lọc sản phẩm (trang products.html) */
+.filter-bar {
+  background: #fff;
+  border-radius: var(--op-radius);
+  padding: 1rem 1.2rem;
+  border: 1.5px solid var(--op-border);
+  margin-bottom: 1.5rem;
+  display: flex; flex-wrap: wrap; gap: .8rem; align-items: center;
+}
+/* Style chung cho ô tìm kiếm và dropdown trong filter bar */
+.filter-bar .form-control,
+.filter-bar .form-select {
+  border: 1.5px solid var(--op-border);
+  border-radius: var(--op-radius-sm);
+  font-size: .88rem;
+  font-family: var(--font-body);
+  color: var(--op-text);
+  font-weight: 600;
+}
+/* Highlight viền khi focus vào input/select */
+.filter-bar .form-control:focus,
+.filter-bar .form-select:focus {
+  border-color: var(--op-blue-light);
+  box-shadow: 0 0 0 3px rgba(45,107,191,.12); /* Glow xanh nhẹ xung quanh */
+}
+
+
+/* ===================== PRODUCT DETAIL ===================== */
+/* Trang chi tiết sản phẩm (product-detail.html) */
+
+/* Ảnh lớn chính */
+.detail-gallery .detail-main-img {
+  border-radius: var(--op-radius);
+  object-fit: cover;
+  max-height: 500px;
+  width: 100%;
+  border: 1.5px solid var(--op-border);
+}
+/* Ảnh thumbnail nhỏ hàng bên dưới */
+.detail-thumb {
+  width: 72px; height: 72px;
+  object-fit: cover;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 2px solid var(--op-border);
+  transition: .2s;
+}
+/* Thumb đang active hoặc hover – viền vàng và phóng to nhẹ */
+.detail-thumb.active, .detail-thumb:hover {
+  border-color: var(--op-gold);
+  transform: scale(1.05);
+}
+
+/* Tên danh mục nhỏ */
+.detail-cat {
+  font-size: .75rem; font-weight: 700;
+  color: var(--op-blue-light);
+  text-transform: uppercase; letter-spacing: 1.5px;
+}
+/* Tên sản phẩm lớn */
+.detail-name {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3vw, 2.2rem); /* Responsive */
+  letter-spacing: 2px;
+  color: var(--op-navy);
+  margin: .4rem 0;
+}
+/* Giá sản phẩm lớn */
+.detail-price {
+  font-size: 1.8rem; font-weight: 800;
+  color: var(--op-blue-mid);
+  margin: .5rem 0;
+}
+/* Mô tả sản phẩm */
+.detail-desc { color: var(--op-muted); font-size: .95rem; line-height: 1.7; }
+/* Label "Màu sắc:", "Size:", "Số lượng:" */
+.detail-variant-label { font-weight: 700; font-size: .85rem; margin-bottom: .5rem; color: var(--op-text); }
+/* Container nhóm variant */
+.detail-variant-group { margin-top: .8rem; }
+
+/* Nút chọn màu sắc và size */
+.btn-variant-color, .btn-variant-size {
+  border: 2px solid var(--op-border) !important;
+  border-radius: 8px !important;
+  font-size: .82rem !important;
+  font-weight: 700 !important;
+  padding: .35rem .7rem !important;
+  transition: .2s !important;
+  display: flex !important; align-items: center; gap: .4rem;
+  color: var(--op-text) !important;
+  background: #fff !important;
+}
+/* Khi đã chọn (active) – fill xanh */
+.btn-variant-color.active, .btn-variant-size.active {
+  border-color: var(--op-blue-mid) !important;
+  background: var(--op-blue-mid) !important;
+  color: #fff !important;
+}
+/* Chấm màu nhỏ bên trong nút chọn màu */
+.color-swatch {
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  border: 1px solid rgba(0,0,0,.1);
+  display: inline-block;
+}
+/* Nút outline khi active (wishlist button trong detail) → đổi sang đỏ */
+.op-btn-outline.active {
+  background: var(--op-red);
+  border-color: var(--op-red);
+  color: #fff !important;
+}
+
+
+/* ===================== QTY CONTROL ===================== */
+/* Bộ điều chỉnh số lượng: [ − ] [ 1 ] [ + ] */
+.qty-control {
+  display: inline-flex; align-items: center;
+  border: 2px solid var(--op-border);
+  border-radius: var(--op-radius-sm);
+  overflow: hidden; /* Bo góc cho toàn bộ group */
+}
+/* Nút − và + */
+.qty-btn {
+  width: 36px; height: 36px;
+  background: var(--op-bg);     /* Nền xám nhạt */
+  border: none;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .15s;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--op-text);
+}
+/* Hover nút → đổi nền vàng */
+.qty-btn:hover { background: var(--op-gold); color: var(--op-navy); }
+/* Input số lượng ở giữa */
+.qty-input {
+  width: 56px; height: 36px;
+  border: none;
+  text-align: center;
+  font-weight: 700;
+  font-family: var(--font-body);
+  font-size: .95rem;
+  border-left: 1.5px solid var(--op-border);   /* Ngăn cách với nút − */
+  border-right: 1.5px solid var(--op-border);  /* Ngăn cách với nút + */
+}
+.qty-input:focus { outline: none; } /* Xóa outline mặc định trình duyệt */
+/* Phiên bản nhỏ dùng trong giỏ hàng */
+.qty-control--sm .qty-btn { width: 28px; height: 28px; font-size: .9rem; }
+.qty-control--sm .qty-input { width: 44px; height: 28px; font-size: .85rem; }
+
+
+/* ===================== VARIANT MODAL ===================== */
+/* Modal chọn màu/size/số lượng khi click "Thêm vào giỏ" ở trang products */
+#variantModal .modal-content {
+  border-radius: var(--op-radius);
+  border: none;
+  box-shadow: 0 20px 60px rgba(0,0,0,.25); /* Đổ bóng sâu cho modal */
+}
+/* Header modal – nền navy với viền vàng phía dưới */
+#variantModal .modal-header {
+  background: var(--op-navy);
+  color: #fff;
+  border-radius: var(--op-radius) var(--op-radius) 0 0; /* Chỉ bo góc trên */
+  border-bottom: 3px solid var(--op-gold);
+}
+/* Nút X đóng modal – invert màu trắng (nền tối cần icon sáng) */
+#variantModal .btn-close { filter: invert(1); }
+#variantModal .modal-title { font-family: var(--font-display); letter-spacing: 2px; font-size: 1.2rem; }
+/* Ảnh sản phẩm nhỏ trong modal */
+#variantModalImg { width: 80px; height: 80px; object-fit: cover; border-radius: 8px; border: 2px solid var(--op-border); }
+
+
+/* ===================== CART PAGE ===================== */
+/* Trang giỏ hàng (cart.html) */
+
+/* Mỗi item trong giỏ hàng */
+.cart-item {
+  background: #fff;
+  border-radius: var(--op-radius);
+  padding: 1rem;
+  margin-bottom: 1rem;
+  display: flex; gap: 1rem; align-items: flex-start;
+  border: 1.5px solid var(--op-border);
+  transition: .2s;
+}
+/* Hover item → viền vàng */
+.cart-item:hover { border-color: var(--op-gold); }
+/* Ảnh sản phẩm trong item */
+.cart-item__img {
+  width: 90px; height: 90px;
+  object-fit: cover;
+  border-radius: 8px;
+  flex-shrink: 0; /* Không co lại khi container hẹp */
+}
+/* Phần thông tin (tên, variant, giá) */
+.cart-item__info { flex: 1; } /* Chiếm hết không gian còn lại */
+.cart-item__name { font-weight: 700; font-size: .95rem; margin-bottom: .2rem; }
+.cart-item__price { font-weight: 800; color: var(--op-blue-mid); margin-top: .3rem; }
+/* Phần actions (qty + nút xóa) – sắp xếp dọc căn phải */
+.cart-item__actions { display: flex; flex-direction: column; align-items: flex-end; gap: .4rem; }
+
+/* Box tổng tiền bên phải trang cart */
+.cart-summary-box {
+  background: #fff;
+  border-radius: var(--op-radius);
+  padding: 1.5rem;
+  border: 1.5px solid var(--op-border);
+  position: sticky; top: 100px; /* Dính khi cuộn – cách đầu bằng chiều cao navbar */
+}
+
+
+/* ===================== CHECKOUT ===================== */
+/* Form thanh toán (checkout.html) */
+.checkout-section {
+  background: #fff;
+  border-radius: var(--op-radius);
+  padding: 1.8rem;
+  border: 1.5px solid var(--op-border);
+}
+.checkout-section h5 {
+  font-family: var(--font-display);
+  letter-spacing: 2px;
+  color: var(--op-navy);
+  margin-bottom: 1.2rem;
+  font-size: 1.3rem;
+}
+.checkout-section .form-label { font-weight: 700; font-size: .85rem; color: var(--op-text); }
+.checkout-section .form-control {
+  border: 1.5px solid var(--op-border);
+  border-radius: var(--op-radius-sm);
+  font-family: var(--font-body);
+  font-size: .9rem;
+  padding: .65rem .9rem;
+}
+.checkout-section .form-control:focus {
+  border-color: var(--op-blue-light);
+  box-shadow: 0 0 0 3px rgba(45,107,191,.1); /* Glow xanh nhẹ */
+}
+/* Viền đỏ khi trường nhập không hợp lệ */
+.is-invalid { border-color: #dc3545 !important; }
+/* Text lỗi bên dưới input */
+.invalid-feedback { font-size: .8rem; }
+
+
+/* ===================== ABOUT PAGE ===================== */
+.about-hero {
+  background: linear-gradient(135deg, var(--op-navy), var(--op-blue));
+  color: #fff;
+  padding: 4rem 0;
+  text-align: center;
+}
+.about-hero h1 { font-family: var(--font-display); font-size: 3rem; letter-spacing: 3px; color: var(--op-gold); }
+/* Card thành viên đội ngũ */
+.team-card {
+  background: #fff;
+  border-radius: var(--op-radius);
+  overflow: hidden;
+  border: 1.5px solid var(--op-border);
+  transition: .3s;
+  text-align: center;
+}
+.team-card:hover { transform: translateY(-6px); box-shadow: var(--op-shadow); border-color: var(--op-gold); }
+.team-card img { width: 100%; aspect-ratio: 1/1; object-fit: cover; } /* Ảnh tỉ lệ vuông */
+.team-card__body { padding: 1.2rem; }
+.team-card__name { font-weight: 800; font-size: 1rem; }
+.team-card__role { color: var(--op-muted); font-size: .85rem; } /* Chức vụ */
+
+
+/* ===================== CONTACT PAGE ===================== */
+/* Card thông tin liên hệ (cột trái, nền navy) */
+.contact-info-card {
+  background: var(--op-navy);
+  color: #fff;
+  border-radius: var(--op-radius);
+  padding: 2rem;
+  height: 100%;
+}
+.contact-info-card h4 { font-family: var(--font-display); letter-spacing: 2px; color: var(--op-gold); }
+/* Mỗi dòng thông tin: icon + text */
+.contact-info-item { display: flex; gap: 1rem; align-items: flex-start; margin-bottom: 1.5rem; }
+.contact-info-item i { font-size: 1.3rem; color: var(--op-gold); margin-top: .1rem; }
+/* Card form liên hệ (cột phải, nền trắng) */
+.contact-form-card {
+  background: #fff;
+  border-radius: var(--op-radius);
+  padding: 2rem;
+  border: 1.5px solid var(--op-border);
+}
+
+
+/* ===================== PAGE BANNER (inner pages) ===================== */
+/* Banner đầu trang con – Products, Cart, About, Contact... */
+.page-banner {
+  background: linear-gradient(135deg, var(--op-navy), var(--op-blue));
+  padding: 3rem 0;
+  color: #fff;
+}
+.page-banner h1 {
+  font-family: var(--font-display);
+  letter-spacing: 3px;
+  font-size: clamp(2rem, 5vw, 3rem); /* Responsive */
+}
+/* Từ highlight vàng trong tiêu đề banner */
+.page-banner h1 span { color: var(--op-gold); }
+.breadcrumb-item { font-size: .85rem; }
+.breadcrumb-item + .breadcrumb-item::before { color: rgba(255,255,255,.4); } /* Dấu / mờ nhẹ */
+.breadcrumb-item a { color: rgba(255,255,255,.65); }   /* Link mờ nhẹ */
+.breadcrumb-item.active { color: var(--op-gold); }      /* Trang hiện tại vàng */
+
+
+/* ===================== THANKYOU PAGE ===================== */
+/* Icon check lớn */
+.thankyou-icon i {
+  font-size: 5rem;
+  color: var(--op-gold);
+  animation: pop .4s; /* Hiệu ứng "bật" khi hiện ra */
+}
+/* Box thông tin đơn hàng và giao hàng */
+.info-box {
+  background: #fff;
+  border-radius: var(--op-radius);
+  padding: 1.5rem;
+  border: 1.5px solid var(--op-border);
+  height: 100%;
+}
+.info-box h6 {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  letter-spacing: 1.5px;
+  color: var(--op-navy);
+}
+.info-box p { margin-bottom: .4rem; font-size: .9rem; }
+
+
+/* ===================== FOOTER ===================== */
+.op-footer {
+  background: var(--op-navy);
+  color: rgba(255,255,255,.75); /* Chữ trắng 75% opacity */
+  padding: 3.5rem 0 0;
+  border-top: 3px solid var(--op-gold); /* Viền vàng phía trên */
+}
+/* Logo footer */
+.op-footer__brand {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  color: var(--op-gold);
+  letter-spacing: 3px;
+  margin-bottom: .8rem;
+}
+/* Tiêu đề cột trong footer */
+.op-footer__title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  letter-spacing: 2px;
+  color: #fff;
+  margin-bottom: 1rem;
+  padding-bottom: .5rem;
+  border-bottom: 2px solid rgba(232,184,75,.3); /* Đường kẻ vàng mờ */
+}
+/* Các link trong footer */
+.op-footer a {
+  color: rgba(255,255,255,.65);
+  transition: .2s;
+  display: block;       /* Mỗi link 1 dòng */
+  margin-bottom: .5rem;
+  font-size: .9rem;
+}
+/* Hover link → vàng + thụt phải nhẹ */
+.op-footer a:hover { color: var(--op-gold); padding-left: 6px; }
+/* Hàng icon mạng xã hội */
+.op-footer__social { display: flex; gap: .8rem; margin-top: .8rem; }
+/* Mỗi icon mạng xã hội */
+.op-footer__social a {
+  width: 38px; height: 38px;
+  background: rgba(255,255,255,.08); /* Nền trắng mờ nhẹ */
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem;
+  margin: 0;
+  transition: .2s;
+}
+/* Hover icon mạng xã hội → nền vàng */
+.op-footer__social a:hover { background: var(--op-gold); color: var(--op-navy); padding-left: 0; }
+/* Thanh copyright dưới cùng footer */
+.op-footer__bottom {
+  background: rgba(0,0,0,.3);       /* Tối hơn phần footer chính */
+  margin-top: 2.5rem;
+  padding: 1rem 0;
+  text-align: center;
+  font-size: .82rem;
+  color: rgba(255,255,255,.4);      /* Rất mờ */
+  border-top: 1px solid rgba(255,255,255,.06);
+}
+
+
+/* ===================== FEATURED SECTION ===================== */
+.featured-section { padding: 5rem 0; }
+.featured-section .section-head { margin-bottom: 2rem; }
+
+
+/* ===================== PROMO BANNER ===================== */
+/* Banner khuyến mãi giữa trang chủ */
+.promo-banner {
+  background: linear-gradient(135deg, var(--op-gold-dark), var(--op-gold));
+  border-radius: var(--op-radius);
+  padding: 2.5rem;
+  text-align: center;
+  margin: 2rem 0;
+  position: relative; /* Cần cho emoji trang trí ::before */
+  overflow: hidden;   /* Ẩn emoji bị cắt */
+}
+/* Emoji 🏴‍☠️ to mờ làm trang trí nền (không nhận click) */
+.promo-banner::before {
+  content: '🏴‍☠️';
+  position: absolute;
+  font-size: 8rem;
+  opacity: .08;              /* Rất mờ – chỉ làm texture nền */
+  right: 2rem; top: 50%;
+  transform: translateY(-50%); /* Căn giữa dọc */
+  pointer-events: none;        /* Không chặn click vào nút bên dưới */
+}
+.promo-banner h3 { font-family: var(--font-display); font-size: 2rem; letter-spacing: 2px; color: var(--op-navy); }
+.promo-banner p { color: var(--op-navy); opacity: .8; }
+
+
+/* ===================== RESPONSIVE TWEAKS ===================== */
+/* Tablet và mobile – màn hình dưới 768px */
+@media (max-width: 768px) {
+  .op-hero { min-height: auto; padding: 3rem 0; }  /* Hero bỏ chiều cao cố định */
+  .op-hero__img-wrap { margin-top: 2rem; }           /* Ảnh xuống dưới text */
+  .op-hero__img { max-height: 280px; }               /* Ảnh nhỏ hơn */
+  .cart-item { flex-wrap: wrap; }                    /* Item giỏ hàng xuống dòng */
+  .cart-item__actions { flex-direction: row; width: 100%; justify-content: space-between; } /* Actions nằm ngang */
+  .filter-bar { flex-direction: column; }            /* Filter xếp dọc */
+  .filter-bar > * { width: 100%; }                   /* Mỗi filter full width */
+}
+
+/* Mobile nhỏ – màn hình dưới 576px */
+@media (max-width: 576px) {
+  .op-hero__title { font-size: 2.2rem; }    /* Thu nhỏ font tiêu đề hero */
+  .op-footer { padding: 2rem 0 0; }         /* Giảm padding footer */
+
+  /* ── Card sản phẩm trên mobile 2 cột ── */
+  .product-card__body { padding: .5rem; }
+
+  .product-card__cat {
+    font-size: .6rem;
+    letter-spacing: .5px;
+    margin-bottom: .15rem;
+  }
+
+  .product-card__name {
+    font-size: .78rem;
+    line-height: 1.3;
+    -webkit-line-clamp: 2;
+    margin-bottom: .15rem;
+  }
+
+  .product-card__price {
+    font-size: .82rem;
+    margin: .25rem 0;
+  }
+
+  /* Ẩn chấm màu trên mobile cho gọn */
+  .product-card__colors { display: none; }
+
+  /* Nút "Thêm vào giỏ" – thu nhỏ toàn bộ */
+  .product-card__body .btn {
+    font-size: .7rem;
+    padding: .3rem .4rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Icon trong nút nhỏ lại */
+  .product-card__body .btn i {
+    font-size: .75rem;
+  }
+
+  /* Badge "Nổi bật" nhỏ lại */
+  .product-card__badge {
+    font-size: .6rem;
+    padding: .2rem .5rem;
+  }
+
+  /* Nút tim wishlist nhỏ lại */
+  .product-card__wish {
+    width: 28px; height: 28px;
+    font-size: .8rem;
+    top: 6px; right: 6px;
+  }
+}

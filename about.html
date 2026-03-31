@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Giới thiệu | OP Shop</title>
+  <link rel="icon" type="image/png" href="../images/abouts/favion.png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg op-navbar" id="main-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="index.html"><span class="brand-dot"></span>OP SHOP</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav me-auto ms-3 gap-1">
+        <li class="nav-item"><a class="nav-link" href="index.html">Trang chủ</a></li>
+        <li class="nav-item"><a class="nav-link" href="products.html">Sản phẩm</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">Giới thiệu</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Liên hệ</a></li>
+      </ul>
+      <form class="d-flex navbar-search me-3" id="navbar-search-form">
+        <input class="form-control" type="search" placeholder="Tìm kiếm..." id="navbar-search-input">
+        <button class="btn" type="submit"><i class="bi bi-search"></i></button>
+      </form>
+      <a href="cart.html" class="btn btn-outline-light cart-icon-wrap position-relative">
+        <i class="bi bi-bag fs-5"></i>
+        <span class="cart-badge">0</span>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- ABOUT HERO -->
+<section class="about-hero">
+  <div class="container">
+    <span class="op-hero__tag mb-3 d-inline-block">🏴‍☠️ VỀ CHÚNG TÔI</span>
+    <h1 class="mb-3">Câu chuyện<br><span style="color:#fff">OP SHOP</span></h1>
+    <p style="color:rgba(255,255,255,.7);max-width:600px;margin:0 auto;font-size:1.1rem">Từ tình yêu với thời trang và đại dương, chúng tôi tạo ra những sản phẩm không chỉ đẹp mà còn kể một câu chuyện.</p>
+  </div>
+</section>
+
+<!-- STORY -->
+<section class="py-5">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-6">
+        <img src="../images/abouts/ck.jpg" alt="About" class="img-fluid rounded-4 shadow" style="object-fit:cover;max-height:450px;width:100%">
+      </div>
+      <div class="col-lg-6">
+        <h2 class="section-title">Hành trình của chúng tôi</h2>
+        <p class="mb-3" style="color:var(--op-muted);line-height:1.9">OP Shop được thành lập vào năm 2022 bởi những người trẻ đam mê thời trang và văn hóa đại dương. Chúng tôi tin rằng quần áo không chỉ là để mặc – mà còn để thể hiện cá tính và câu chuyện riêng của mỗi người.</p>
+        <p style="color:var(--op-muted);line-height:1.9">Mỗi sản phẩm tại OP Shop được chọn lọc kỹ lưỡng từ chất liệu đến thiết kế, đảm bảo mang đến trải nghiệm mặc tốt nhất cho khách hàng. Chúng tôi không chạy theo số lượng mà tập trung vào chất lượng và sự độc đáo.</p>
+        <div class="row g-3 mt-3">
+          <div class="col-6">
+            <div class="p-3 rounded-3 text-center" style="background:var(--op-bg)">
+              <div style="font-family:var(--font-display);font-size:2rem;color:var(--op-gold)">2022</div>
+              <div class="small op-text-muted">Năm thành lập</div>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="p-3 rounded-3 text-center" style="background:var(--op-bg)">
+              <div style="font-family:var(--font-display);font-size:2rem;color:var(--op-gold)">12K+</div>
+              <div class="small op-text-muted">Khách hàng hài lòng</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="py-5" style="background:var(--op-bg)">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="section-title mx-auto" style="display:inline-block">Giá trị cốt lõi</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="text-center p-4 rounded-4 bg-white border" style="border-color:var(--op-border)!important;transition:.3s" onmouseover="this.style.borderColor='var(--op-gold)'" onmouseout="this.style.borderColor='var(--op-border)'">
+          <div style="width:70px;height:70px;background:linear-gradient(135deg,var(--op-blue),var(--op-blue-light));border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;font-size:1.8rem;color:#fff">
+            <i class="bi bi-gem"></i>
+          </div>
+          <h5 style="font-family:var(--font-display);letter-spacing:2px;color:var(--op-navy)">CHẤT LƯỢNG</h5>
+          <p class="op-text-muted small">Mỗi sản phẩm đều trải qua kiểm định nghiêm ngặt về chất liệu, đường may và độ bền.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="text-center p-4 rounded-4 bg-white border" style="border-color:var(--op-border)!important;transition:.3s" onmouseover="this.style.borderColor='var(--op-gold)'" onmouseout="this.style.borderColor='var(--op-border)'">
+          <div style="width:70px;height:70px;background:linear-gradient(135deg,var(--op-gold-dark),var(--op-gold));border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;font-size:1.8rem;color:var(--op-navy)">
+            <i class="bi bi-palette"></i>
+          </div>
+          <h5 style="font-family:var(--font-display);letter-spacing:2px;color:var(--op-navy)">SÁNG TẠO</h5>
+          <p class="op-text-muted small">Thiết kế độc đáo lấy cảm hứng từ thiên nhiên và văn hóa đại dương hiện đại.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="text-center p-4 rounded-4 bg-white border" style="border-color:var(--op-border)!important;transition:.3s" onmouseover="this.style.borderColor='var(--op-gold)'" onmouseout="this.style.borderColor='var(--op-border)'">
+          <div style="width:70px;height:70px;background:linear-gradient(135deg,#27ae60,#2ecc71);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;font-size:1.8rem;color:#fff">
+            <i class="bi bi-heart"></i>
+          </div>
+          <h5 style="font-family:var(--font-display);letter-spacing:2px;color:var(--op-navy)">TẬN TÂM</h5>
+          <p class="op-text-muted small">Khách hàng là trung tâm của mọi quyết định. Chúng tôi lắng nghe và cải tiến không ngừng.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="py-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="section-title mx-auto" style="display:inline-block">Đội ngũ</h2>
+      <p class="section-subtitle mt-2">Những người đứng sau OP Shop</p>
+    </div>
+    <div class="row g-4 justify-content-center">
+      <div class="col-sm-6 col-lg-3">
+        <div class="team-card">
+          <img src="../images/abouts/ab.jpg" alt="Team">
+          <div class="team-card__body">
+            <div class="team-card__name">Nguyễn Văn A</div>
+            <div class="team-card__role op-text-muted">Founder & CEO</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="team-card">
+          <img src="../images/abouts/g.jpeg" alt="Team">
+          <div class="team-card__body">
+            <div class="team-card__name">Trần Thị B</div>
+            <div class="team-card__role op-text-muted">Head of Design</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="team-card">
+          <img src="../images/abouts/h.jpg" alt="Team">
+          <div class="team-card__body">
+            <div class="team-card__name">Lê Văn C</div>
+            <div class="team-card__role op-text-muted">Marketing Lead</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="py-5" style="background:var(--op-navy)">
+  <div class="container text-center">
+    <h2 style="font-family:var(--font-display);color:var(--op-gold);font-size:2.5rem;letter-spacing:3px">SẴN SÀNG KHÁM PHÁ?</h2>
+    <p style="color:rgba(255,255,255,.7);margin-bottom:2rem">Hãy tìm phong cách của bạn tại OP Shop</p>
+    <a href="products.html" class="btn op-btn-gold px-5 py-3 fw-bold">Mua sắm ngay →</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="op-footer">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4"><div class="op-footer__brand">🏴‍☠️ OP SHOP</div><p style="font-size:.9rem">Thời trang One Piece – Phong cách tự do, chất lượng vượt trội.</p><div class="op-footer__social"><a href="#"><i class="bi bi-facebook"></i></a><a href="#"><i class="bi bi-instagram"></i></a><a href="#"><i class="bi bi-tiktok"></i></a></div></div>
+      <div class="col-lg-2 col-6"><div class="op-footer__title">Danh mục</div><a href="products.html?cat=Áo thun">Áo thun</a><a href="products.html?cat=Áo khoác">Áo khoác</a><a href="products.html?cat=Quần short">Quần short</a></div>
+      <div class="col-lg-2 col-6"><div class="op-footer__title">Liên kết</div><a href="index.html">Trang chủ</a><a href="products.html">Sản phẩm</a><a href="contact.html">Liên hệ</a><a href="cart.html">Giỏ hàng</a></div>
+      <div class="col-lg-4"><div class="op-footer__title">Liên hệ</div><p style="font-size:.9rem"><i class="bi bi-geo-alt text-warning me-2"></i>123 Đường Biển Xanh, Q.1, TP.HCM</p><p style="font-size:.9rem"><i class="bi bi-telephone text-warning me-2"></i>0909 123 456</p></div>
+    </div>
+  </div>
+  <div class="op-footer__bottom"><div class="container">© 2025 OP Shop. All rights reserved.</div></div>
+</footer>
+
+<button id="scroll-top-btn" title="Lên đầu trang"><i class="bi bi-arrow-up"></i></button>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/products.js"></script>
+<script src="../assets/script.js"></script>
+</body>
+</html>

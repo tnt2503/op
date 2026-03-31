@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OP Shop - Thời Trang One Piece</title>
+  <link rel="icon" type="image/png" href="../images/abouts/favion.png">
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<!-- ========================= NAVBAR ========================= -->
+<nav class="navbar navbar-expand-lg op-navbar" id="main-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">
+      <span class="brand-dot"></span>OP SHOP
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav me-auto ms-3 gap-1">
+        <li class="nav-item"><a class="nav-link" href="index.html">Trang chủ</a></li>
+        <li class="nav-item"><a class="nav-link" href="products.html">Sản phẩm</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">Giới thiệu</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Liên hệ</a></li>
+      </ul>
+      <form class="d-flex navbar-search me-3" id="navbar-search-form">
+        <input class="form-control" type="search" placeholder="Tìm kiếm..." id="navbar-search-input">
+        <button class="btn" type="submit"><i class="bi bi-search"></i></button>
+      </form>
+      <a href="cart.html" class="btn btn-outline-light cart-icon-wrap position-relative">
+        <i class="bi bi-bag fs-5"></i>
+        <span class="cart-badge">0</span>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- ========================= HERO ========================= -->
+<section class="op-hero">
+  <div class="container">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-6">
+        <span class="op-hero__tag">🏴‍☠️ NEW COLLECTION 2025</span>
+        <h1 class="op-hero__title">PHONG CÁCH<br><span>ONE PIECE</span><br>THẬT SỰ</h1>
+        <p class="op-hero__sub">Bộ sưu tập thời trang lấy cảm hứng từ đại dương. Chất lượng cao cấp, phong cách đậm chất thuyền trưởng.</p>
+        <div class="d-flex gap-3 flex-wrap">
+          <a href="products.html" class="btn op-btn-gold px-4 py-3">
+            <i class="bi bi-bag me-2"></i>Mua sắm ngay
+          </a>
+          <a href="about.html" class="btn btn-outline-light px-4 py-3">Về chúng tôi</a>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="op-hero__img-wrap">
+          <img src="../images/abouts/ss.jpg" alt="One Piece Fashion" class="op-hero__img rounded-4">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Stats Strip -->
+<div class="op-stats-strip">
+  <div class="container">
+    <div class="row g-3 text-center">
+      <div class="col-6 col-md-3"><div class="op-stat-item"><div class="stat-num">500+</div><div class="stat-lbl">SẢN PHẨM</div></div></div>
+      <div class="col-6 col-md-3"><div class="op-stat-item"><div class="stat-num">12K+</div><div class="stat-lbl">KHÁCH HÀNG</div></div></div>
+      <div class="col-6 col-md-3"><div class="op-stat-item"><div class="stat-num">4.9★</div><div class="stat-lbl">ĐÁNH GIÁ</div></div></div>
+      <div class="col-6 col-md-3"><div class="op-stat-item"><div class="stat-num">FREE</div><div class="stat-lbl">VẬN CHUYỂN</div></div></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ========================= FEATURED ========================= -->
+<section class="featured-section">
+  <div class="container">
+    <div class="text-center align-items-end mb-4 flex-wrap gap-3">
+      <div>
+        <h2 class="section-title">Sản phẩm nổi bật</h2>
+        <p class="section-subtitle mb-0">Những lựa chọn được yêu thích nhất</p>
+      </div>
+    
+    </div>
+    <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3" id="featured-grid">
+      <!-- Render bởi JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ========================= PROMO BANNER ========================= -->
+<section class="py-1 bg-white">
+  <div class="container">
+    <div class="promo-banner">
+      <h3>ƯU ĐÃI ĐẶC BIỆT HÔM NAY</h3>
+      <p class="mb-3">Miễn phí vận chuyển cho tất cả đơn hàng &nbsp;·&nbsp; Đổi trả 30 ngày</p>
+      <a href="products.html" class="btn op-btn-primary px-4 py-2">Mua ngay</a>
+    </div>
+  </div>
+</section>
+
+<!-- ========================= ABOUT STRIP ========================= -->
+<section class="py-5" style="background:var(--op-navy)">
+  <div class="container">
+    <div class="row g-4 align-items-center">
+      <div class="col-lg-6">
+        <span class="op-hero__tag">VỀ CHÚNG TÔI</span>
+        <h2 class="section-title" style="color:#fff">Hành trình của chúng tôi</h2>
+        <p style="color:rgba(255,255,255,.7);line-height:1.8">OP Shop ra đời từ tình yêu với thời trang và văn hóa đại dương. Chúng tôi mang đến những sản phẩm chất lượng, được thiết kế tỉ mỉ để bạn tự tin thể hiện phong cách của mình.</p>
+        <a href="about.html" class="btn op-btn-gold mt-2">Tìm hiểu thêm</a>
+      </div>
+      <div class="col-lg-6">
+        <div class="row g-3">
+          <div class="col-6"><img src="../images/abouts/ab.jpg" alt="" class="img-fluid rounded-4 w-100" style="aspect-ratio:4/5;object-fit:cover"></div>
+          <div class="col-6"><img src="../images/abouts/h.jpg" alt="" class="img-fluid rounded-4 w-100 mt-4" style="aspect-ratio:4/5;object-fit:cover"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================= FOOTER ========================= -->
+<footer class="op-footer">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4 col-md-6">
+        <div class="op-footer__brand">🏴‍☠️ OP SHOP</div>
+        <p style="font-size:.9rem;max-width:300px">Thời trang One Piece – Phong cách tự do, chất lượng vượt trội. Mang đại dương đến tủ quần áo của bạn.</p>
+        <div class="op-footer__social">
+          <a href="#"><i class="bi bi-facebook"></i></a>
+          <a href="#"><i class="bi bi-instagram"></i></a>
+          <a href="#"><i class="bi bi-tiktok"></i></a>
+          <a href="#"><i class="bi bi-youtube"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-2 col-md-6 col-6">
+        <div class="op-footer__title">Danh mục</div>
+        <a href="products.html?cat=Áo thun">Áo thun</a>
+        <a href="products.html?cat=Áo khoác">Áo khoác</a>
+        <a href="products.html?cat=Áo sơ mi">Áo sơ mi</a>
+        <a href="products.html?cat=Quần short">Quần short</a>
+        <a href="products.html?cat=Quần dài">Quần dài</a>
+      </div>
+      <div class="col-lg-2 col-md-6 col-6">
+        <div class="op-footer__title">Liên kết</div>
+        <a href="index.html">Trang chủ</a>
+        <a href="products.html">Sản phẩm</a>
+        <a href="about.html">Giới thiệu</a>
+        <a href="contact.html">Liên hệ</a>
+        <a href="cart.html">Giỏ hàng</a>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <div class="op-footer__title">Thông tin liên hệ</div>
+        <p style="font-size:.9rem"><i class="bi bi-geo-alt text-warning me-2"></i>123 Đường Biển Xanh, Q.1, TP.HCM</p>
+        <p style="font-size:.9rem"><i class="bi bi-telephone text-warning me-2"></i>0909 123 456</p>
+        <p style="font-size:.9rem"><i class="bi bi-envelope text-warning me-2"></i>hello@opshop.vn</p>
+        <p style="font-size:.9rem"><i class="bi bi-clock text-warning me-2"></i>T2–CN: 8:00 – 21:00</p>
+      </div>
+    </div>
+  </div>
+  <div class="op-footer__bottom">
+    <div class="container">© 2025 OP Shop. All rights reserved. Made with ❤️ by TNT Team.</div>
+  </div>
+</footer>
+
+<!-- Variant Modal -->
+<div class="modal fade" id="variantModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="variantModalTitle">Chọn biến thể</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="d-flex gap-3 mb-3 align-items-center">
+          <img id="variantModalImg" src="" alt="" style="width:80px;height:80px;object-fit:cover;border-radius:8px;">
+          <div class="fw-bold fs-5 op-gold-text" id="variantModalPrice"></div>
+        </div>
+        <div class="mb-3">
+          <div class="detail-variant-label">Màu sắc</div>
+          <div class="d-flex flex-wrap gap-2" id="variantColorWrap"></div>
+        </div>
+        <div class="mb-3">
+          <div class="detail-variant-label">Size</div>
+          <div class="d-flex flex-wrap gap-2" id="variantSizeWrap"></div>
+        </div>
+        <div class="mb-3">
+          <div class="detail-variant-label">Số lượng</div>
+          <div class="qty-control">
+            <button class="qty-btn" onclick="document.getElementById('variantQty').value=Math.max(1,+document.getElementById('variantQty').value-1)">−</button>
+            <input type="number" id="variantQty" value="1" min="1" class="qty-input">
+            <button class="qty-btn" onclick="document.getElementById('variantQty').value=+document.getElementById('variantQty').value+1">+</button>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn op-btn-outline" data-bs-dismiss="modal">Hủy</button>
+        <button class="btn op-btn-primary px-4" id="variantConfirmBtn">
+          <i class="bi bi-bag-plus me-1"></i>Thêm vào giỏ
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Scroll to top -->
+<button id="scroll-top-btn" title="Lên đầu trang"><i class="bi bi-arrow-up"></i></button>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/products.js"></script>
+<script src="../assets/script.js"></script>
+</body>
+</html>
